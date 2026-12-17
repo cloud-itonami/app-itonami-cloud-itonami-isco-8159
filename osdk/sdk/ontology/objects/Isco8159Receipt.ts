@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorIdentity } from './ActorIdentity.js';
+import type { Isco8159SchemeEntry } from './Isco8159SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyAuditLedger {
+export namespace Isco8159Receipt {
   export type PropertyKeys =
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eventDescription'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerEntryId'
-    | 'recordedAt'
-    | 'resolved'
-    | 'severityScore'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly loggingActors: $SingleLinkAccessor<ActorIdentity>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8159SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace SafetyAuditLedger {
     /**
      *   property status: active
      *
-     *   display name: 'EventDescription'
-     */
-    readonly eventDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace SafetyAuditLedger {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RootCid'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SafetyAuditLedger {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyAuditLedger, SafetyAuditLedger.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8159Receipt, Isco8159Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyAuditLedger.Props = keyof SafetyAuditLedger.Props,
-  > = $Osdk.Instance<SafetyAuditLedger, OPTIONS, K>;
+    K extends keyof Isco8159Receipt.Props = keyof Isco8159Receipt.Props,
+  > = $Osdk.Instance<Isco8159Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyAuditLedger.Props = keyof SafetyAuditLedger.Props,
+    K extends keyof Isco8159Receipt.Props = keyof Isco8159Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyAuditLedger extends $ObjectTypeDefinition {
+export interface Isco8159Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyAuditLedger';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Isco8159Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyAuditLedger.ObjectSet;
-    props: SafetyAuditLedger.Props;
-    linksType: SafetyAuditLedger.Links;
-    strictProps: SafetyAuditLedger.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'SafetyAuditLedger';
-    description: 'An append-only audit record capturing safety events, near-misses, and compliance checks for machine operations.';
-    displayName: 'Safety Audit Ledger';
+    objectSet: Isco8159Receipt.ObjectSet;
+    props: Isco8159Receipt.Props;
+    linksType: Isco8159Receipt.Links;
+    strictProps: Isco8159Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8159Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8159.';
+    displayName: 'ISCO-8159 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SafetyAuditLedger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loggingActors: $ObjectMetadata.Link<ActorIdentity, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8159SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface SafetyAuditLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventDescription'
-       */
-      eventDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface SafetyAuditLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'ReceiptId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RootCid'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SafetyAuditLedger extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyAuditLedger';
+    rid: 'ri.Isco8159Receipt';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyAuditLedger = {
+export const Isco8159Receipt = {
   type: 'object',
-  apiName: 'SafetyAuditLedger',
+  apiName: 'Isco8159Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyAuditLedger',
+    rid: 'ri.Isco8159Receipt',
   },
-} satisfies SafetyAuditLedger & { internalDoNotUseMetadata: { rid: string } } as SafetyAuditLedger;
+} satisfies Isco8159Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8159Receipt;
