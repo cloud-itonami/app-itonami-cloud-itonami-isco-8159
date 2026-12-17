@@ -1,6 +1,6 @@
-export { ActorIdentity } from './objects/ActorIdentity.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { MachineOperationCrew } from './objects/MachineOperationCrew.js';
-export { ProductionTask } from './objects/ProductionTask.js';
-export { SafetyAuditLedger } from './objects/SafetyAuditLedger.js';
-export { SupplyCoordinationRecord } from './objects/SupplyCoordinationRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco8159ConceptNode } from './objects/Isco8159ConceptNode.js';
+export { Isco8159CrosswalkEdge } from './objects/Isco8159CrosswalkEdge.js';
+export { Isco8159Receipt } from './objects/Isco8159Receipt.js';
+export { Isco8159SchemeEntry } from './objects/Isco8159SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
